@@ -81,7 +81,8 @@ third number), for publication under **data-messaging** on owlman.info.
 - Download module: dir_item `postfix-cve-2026-43964-documentation-set`
   (kind download, `topic_slug: data-messaging`) auto-surfaces at the
   foot of every published postfix article — blurb + one Continue →
-  `/downloads/item/<id>` (item page carries the donation widget).
+  `/downloads/item/6b0c7051b454e02b4df404ce` (item page carries the
+  donation widget).
 
 ## Source corpus
 
