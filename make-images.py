@@ -230,30 +230,49 @@ img, d = new()
 y_body = draw_header(d, "A TOOLBOX, NOT A TOOL",
                      "master(8) supervises a fleet of small daemons — one crash, one casualty · Part 3 of 10",
                      y=28, title_size=40, title_color=CYAN)
-daemons = [
+
+# Master Supervisor Panel (Left)
+panel(d, 60, y_body + 10, 220, 230, PANEL2, outline=WHITE, width=2)
+center_text(d, 170, y_body + 28, "master(8)", 18, WHITE, mono=True)
+center_text(d, 170, y_body + 54, "supervisor daemon", 13, GREY, False)
+server(d, 170, y_body + 115, w=100, h=65, col=WHITE, slots=2)
+center_text(d, 170, y_body + 170, "spawns & watches", 12, CYAN, False)
+center_text(d, 170, y_body + 192, "respawns on crash", 12, GREEN, False)
+
+# 6 Supervised Daemons in 2 Columns x 3 Rows (Right)
+daemons_c1 = [
     ("smtpd", "per-connection child", BLUE),
     ("cleanup", "canonicalise + inject", CYAN),
-    ("qmgr", "queue manager", AMBER),
     ("trivial-rewrite", "address rewriting", GREEN),
+]
+daemons_c2 = [
+    ("qmgr", "queue manager", AMBER),
     ("pickup", "local injection", VIOLET),
     ("postscreen", "pre-auth barrier", RED),
 ]
-for i, (name, desc, col) in enumerate(daemons):
-    x = 60 + (i % 3) * 365
-    y = y_body + 10 + (i // 3) * 130
-    panel(d, x, y, 340, 105, PANEL2, outline=col)
-    d.text((x + 20, y + 16), name, font=F(18, True, mono=True), fill=col)
-    d.text((x + 20, y + 52), desc, font=F(13, False), fill=GREY)
-    arrow(d, x + 260, y + 55, x + 300, y + 55, GREY, 3, 8)
-server(d, 1080, y_body + 75, w=90, h=80, col=WHITE)
-d.text((990, y_body + 40), "master", font=F(14, True), fill=WHITE)
-panel(d, 60, y_body + 280, 1080, 110, PANEL, outline=RED)
-d.text((90, y_body + 302), "FORK-PER-CONNECTION = THE MITIGATION", font=F(18, True), fill=RED)
-d.text((90, y_body + 332), "A crash kills one child, not the daemon; master spawns a replacement. The queue is on disk, not in the crashing process.",
+
+for row, (name, desc, col) in enumerate(daemons_c1):
+    y = y_body + 10 + row * 81
+    panel(d, 305, y, 395, 68, PANEL2, outline=col)
+    d.text((325, y + 12), name, font=F(16, True, mono=True), fill=col)
+    d.text((325, y + 40), desc, font=F(12, False), fill=GREY)
+    arrow(d, 280, y + 34, 305, y + 34, col, 2, 6)
+
+for row, (name, desc, col) in enumerate(daemons_c2):
+    y = y_body + 10 + row * 81
+    panel(d, 725, y, 415, 68, PANEL2, outline=col)
+    d.text((745, y + 12), name, font=F(16, True, mono=True), fill=col)
+    d.text((745, y + 40), desc, font=F(12, False), fill=GREY)
+    arrow(d, 700, y + 34, 725, y + 34, col, 2, 6)
+
+panel(d, 60, y_body + 260, 1080, 115, PANEL, outline=RED)
+d.text((90, y_body + 282), "FORK-PER-CONNECTION = THE MITIGATION", font=F(18, True), fill=RED)
+d.text((90, y_body + 312), "A crash kills one child, not the daemon; master spawns a replacement. The queue is on disk, not in the crashing process.",
        font=F(15, False), fill=WHITE)
-d.text((90, y_body + 360), "A monolithic MTA with the same bug would be a remote outage — process isolation bought a severity level.", font=F(15, True), fill=GREEN)
-panel(d, 60, y_body + 410, 1080, 60, PANEL)
-center_text(d, 600, y_body + 434, "The advisory does not say WHICH process crashes — per-connection child (annoyance) or shared service (queue degradation)", 14, WHITE)
+d.text((90, y_body + 340), "A monolithic MTA with the same bug would be a remote outage — process isolation bought a severity level.", font=F(15, True), fill=GREEN)
+
+panel(d, 60, y_body + 395, 1080, 55, PANEL)
+center_text(d, 600, y_body + 414, "The advisory does not say WHICH process crashes — per-connection child (annoyance) or shared service (queue degradation)", 14, WHITE)
 d.text((60, 615), "The 1998 design decision is the 2026 severity — which is exactly why this stays moderate", font=F(18, False), fill=DARKGREY)
 save(img, "part3-master.jpg")
 
