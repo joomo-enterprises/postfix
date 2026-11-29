@@ -68,21 +68,38 @@ third number), for publication under **data-messaging** on owlman.info.
 | 9 | Five steps, no credentials, no TLS, no feature: connect, speak a code, crash a process, repeat. This part walks the exploitation chain from the corpus, then does the honest blast-radius math — because the difference between 'annoyance' and 'outage' is one sentence in the advisory that was never written. |
 | 10 | The corpus ends its Postfix deep-dive with the clearest sentence in the whole set: 'the vendor fix is the answer, and everything else is theatre.' This part walks the remediation table, the gateway's blind spots, and the residual risk — which is near zero once you upgrade. |
 
+## Patch artefact (upstream fix, verified 2026-11-30)
+
+- `PATCH/dsn_util-cve-2026-43964.patch` — the real one-line change in
+  `src/global/dsn_util.c` (`cp += len + 1` → `cp += len`), generated
+  mechanically from upstream 3.10.8 → 3.10.9 source and cross-checked
+  against the 3.9.9 → 3.9.10 and 3.8.15 → 3.8.16 diffs (identical hunk).
+- `PATCH/BUILD.md` — provenance (Wietse Venema's 3 May 2026 announcement),
+  affected/fixed matrix, sha256s, apply and build instructions, findings.
+- `PATCH/SHA256SUMS` — upstream tarball hashes (3.8.15/16, 3.9.9/10,
+  3.10.8/9) plus the patch hash.
+- `PATCH/build-patched.sh` — download → sha256 verify → patch → build.
+- Verified: applies clean to 3.8.15 / 3.9.9 / 3.10.8, correctly rejected on
+  3.10.9; 3.10.8 + patch compiles with gcc 13.3.0 (`make -j4`, exit 0) and
+  produces `bin/postconf` and `libexec/{master,qmgr,smtpd}`.
+
 ## GitHub + download (2026-11-29, live)
 
 - Repo: **github.com/joomo-enterprises/postfix** (public) — this whole
   folder (10 parts, README, images/, other_images/).
-- Release: **v1.0.0** — `postfix-cve-2026-43964-docs.zip` (README + all
-  10 parts as markdown).
+- Release: **v1.1.0** — `postfix-cve-2026-43964-docs-and-patch.zip`
+  (README + all 10 parts + `PATCH/`, including the upstream fix). The
+  docs-only **v1.0.0** asset remains for history.
 - Published on owlman.info under `data-messaging`
   (`_id 6b05f6dcdb3012c767d50e71`): all 10 articles live at
   `https://owlman.info/article/data-messaging/postfix-part-0N-*`
   (verified 200, images 200, sitemap carries all 10).
 - Download module: dir_item `postfix-cve-2026-43964-documentation-set`
-  (kind download, `topic_slug: data-messaging`) auto-surfaces at the
-  foot of every published postfix article — blurb + one Continue →
-  `/downloads/item/6b0c7051b454e02b4df404ce` (item page carries the
-  donation widget).
+  (kind download, `topic_slug: data-messaging`, `series: postfix-part-`)
+  auto-surfaces at the foot of every published postfix article — blurb +
+  one Continue → `/downloads/item/6b0c7051b454e02b4df404ce` (item page
+  carries the donation widget). Points at the v1.1.0 asset since
+  2026-11-30.
 
 ## Source corpus
 
